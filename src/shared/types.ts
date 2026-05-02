@@ -43,6 +43,13 @@ export interface BuildsData {
   builds: Build[];
 }
 
+export type ViewMode = "manager" | "overlay";
+
+export interface WindowSize {
+  width: number;
+  height: number;
+}
+
 export interface Settings {
   version?: number;
   liquipediaUserAgent: string;
@@ -52,6 +59,13 @@ export interface Settings {
   autoCheckUpdatesOnLaunch: boolean;
   pageSize: number;
   defaultRace: Race;
+  /** v2.0+: which view the app booted into / should re-open with. */
+  lastView: ViewMode;
+  /** v2.0+: remembered window dimensions per mode. */
+  managerWindowSize: WindowSize;
+  overlayWindowSize: WindowSize;
+  /** v2.0+: minimum hours between automatic on-launch Liquipedia scans. */
+  scanIntervalHours: number;
 }
 
 export interface ImportOptions {

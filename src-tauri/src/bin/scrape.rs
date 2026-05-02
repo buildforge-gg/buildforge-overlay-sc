@@ -8,8 +8,8 @@
 // caller can stream-aggregate without buffering a giant array.
 
 use bw_build_overlay_lib::liquipedia::{api, import, parser};
-use bw_build_overlay_lib::storage::{DEFAULT_RATE_LIMIT_MS, DEFAULT_USER_AGENT};
-use bw_build_overlay_lib::types::{Build, Race, Settings};
+use bw_build_overlay_lib::storage::DEFAULT_USER_AGENT;
+use bw_build_overlay_lib::types::{Build, Settings};
 use serde::Serialize;
 use std::io::{self, BufRead, Write};
 
@@ -29,23 +29,21 @@ struct ScrapeRecord {
 }
 
 fn settings_from_env() -> Settings {
-    let user_agent = std::env::var("BW_LIQUIPEDIA_USER_AGENT")
-        .unwrap_or_else(|_| DEFAULT_USER_AGENT.to_string());
-    let rate_limit_ms = std::env::var("BW_LIQUIPEDIA_RATE_LIMIT_MS")
+    let mut s = Settings::default();
+    if let Ok(ua) = std::env::var("BW_LIQUIPEDIA_USER_AGENT") {
+        if !ua.is_empty() {
+            s.liquipedia_user_agent = ua;
+        }
+    } else {
+        s.liquipedia_user_agent = DEFAULT_USER_AGENT.to_string();
+    }
+    if let Some(rl) = std::env::var("BW_LIQUIPEDIA_RATE_LIMIT_MS")
         .ok()
         .and_then(|v| v.parse::<u64>().ok())
-        .unwrap_or(DEFAULT_RATE_LIMIT_MS)
-        .max(2000);
-    Settings {
-        version: 1,
-        liquipedia_user_agent: user_agent,
-        rate_limit_ms,
-        compact_overlay: false,
-        overlay_opacity: 1.0,
-        auto_check_updates_on_launch: false,
-        page_size: 25,
-        default_race: Race::Protoss,
+    {
+        s.rate_limit_ms = rl.max(2000);
     }
+    s
 }
 
 fn collect_titles() -> Vec<String> {
