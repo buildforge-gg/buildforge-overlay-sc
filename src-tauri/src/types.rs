@@ -190,6 +190,12 @@ pub struct Settings {
     /// times a day. Range 1-168 (1 hour to 1 week).
     #[serde(default = "default_scan_interval_hours", rename = "scanIntervalHours")]
     pub scan_interval_hours: u32,
+    /// v2.0+: ISO8601 timestamp of the last successful update check.
+    /// Renderer reads this on boot to decide whether the throttled
+    /// silent scan should run; written by save_settings after every
+    /// successful check_for_updates.
+    #[serde(default, rename = "lastUpdateCheckAt")]
+    pub last_update_check_at: Option<String>,
 }
 
 fn default_settings_version() -> u32 {
@@ -236,6 +242,7 @@ impl Default for Settings {
             manager_window_size: default_manager_size(),
             overlay_window_size: default_overlay_size(),
             scan_interval_hours: 24,
+            last_update_check_at: None,
         }
     }
 }

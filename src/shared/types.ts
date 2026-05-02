@@ -66,6 +66,10 @@ export interface Settings {
   overlayWindowSize: WindowSize;
   /** v2.0+: minimum hours between automatic on-launch Liquipedia scans. */
   scanIntervalHours: number;
+  /** v2.0+: ISO timestamp of the last successful update check. The throttle
+   * compares this against scanIntervalHours on boot to decide whether to
+   * actually hit Liquipedia. */
+  lastUpdateCheckAt?: string | null;
 }
 
 export interface ImportOptions {

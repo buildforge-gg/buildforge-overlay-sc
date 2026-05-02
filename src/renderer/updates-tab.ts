@@ -139,7 +139,16 @@ export function bindUpdatesTabEvents(): void {
       store.pendingUpdates.all = result.all;
       store.pendingUpdates.outdated = result.outdated;
       store.pendingUpdates.unknown = result.unknown ?? [];
-      store.pendingUpdates.lastChecked = new Date().toISOString();
+      const now = new Date().toISOString();
+      store.pendingUpdates.lastChecked = now;
+      try {
+        store.settings = await api.saveSettings({
+          ...store.settings,
+          lastUpdateCheckAt: now
+        });
+      } catch (saveErr) {
+        console.warn("Could not persist lastUpdateCheckAt:", saveErr);
+      }
       renderUpdatesList();
       renderManagerList();
       renderOverlay();
