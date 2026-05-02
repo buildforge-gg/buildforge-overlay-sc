@@ -163,7 +163,8 @@ export type HotkeyAction =
   | "first-page"
   | "toggle-favorite"
   | "toggle-compact"
-  | "toggle-window";
+  | "toggle-window"
+  | "toggle-mode";
 
 export interface ParsedVariant {
   variantName: string;

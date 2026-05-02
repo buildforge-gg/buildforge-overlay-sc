@@ -434,4 +434,7 @@ pub enum HotkeyAction {
     ToggleFavorite,
     ToggleCompact,
     ToggleWindow,
+    /// v2.0+: Ctrl+Alt+M cycles between Manager and Overlay view modes
+    /// without relying on the Manager being visible.
+    ToggleMode,
 }
