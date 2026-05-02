@@ -206,9 +206,7 @@ export function renderManagerList(): void {
     details.className = "variant-cluster";
     // Auto-expand when there's a search query (the user is hunting); also
     // expand when the selected build is inside this cluster.
-    const containsSelected = cluster.variants.some(
-      (v) => v.id === store.selectedManagerBuildId
-    );
+    const containsSelected = cluster.variants.some((v) => v.id === store.selectedManagerBuildId);
     const containsPending = cluster.variants.some((v) => pendingIds.has(v.id));
     details.open = hasSearch || containsSelected || containsPending;
     const summary = document.createElement("summary");

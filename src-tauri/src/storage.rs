@@ -239,10 +239,7 @@ pub async fn ensure_user_files(paths: &UserPaths) -> StorageResult<()> {
         // the on-disk shape is up to date with SETTINGS_VERSION.
         let raw = fs::read(&paths.settings_path).await?;
         if let Ok(parsed) = serde_json::from_slice::<Value>(&raw) {
-            let stored_version = parsed
-                .get("version")
-                .and_then(|v| v.as_u64())
-                .unwrap_or(0) as u32;
+            let stored_version = parsed.get("version").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
             if stored_version < SETTINGS_VERSION {
                 if let Ok(mut settings) = serde_json::from_value::<Settings>(parsed) {
                     settings.version = SETTINGS_VERSION;

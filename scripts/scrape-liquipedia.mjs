@@ -99,7 +99,7 @@ async function walkCategory(category) {
       list: "categorymembers",
       cmtitle: category,
       cmlimit: 500,
-      cmcontinue,
+      cmcontinue
     });
     const members = json.query?.categorymembers || [];
     pages.push(...members);
@@ -123,7 +123,7 @@ function locateScrapeBin() {
     join(ROOT, "src-tauri", "target", "release", "scrape.exe"),
     join(ROOT, "src-tauri", "target", "release", "scrape"),
     join(ROOT, "src-tauri", "target", "debug", "scrape.exe"),
-    join(ROOT, "src-tauri", "target", "debug", "scrape"),
+    join(ROOT, "src-tauri", "target", "debug", "scrape")
   ];
   for (const c of candidates) {
     if (existsSync(c)) return c;
@@ -138,7 +138,7 @@ function buildScrapeBin() {
   console.log("[scrape] building Rust scrape binary (release)...");
   execSync("cargo build --release --manifest-path src-tauri/Cargo.toml --bin scrape", {
     cwd: ROOT,
-    stdio: "inherit",
+    stdio: "inherit"
   });
 }
 
@@ -151,8 +151,8 @@ async function runScrape(titles) {
       env: {
         ...process.env,
         BW_LIQUIPEDIA_USER_AGENT: userAgent,
-        BW_LIQUIPEDIA_RATE_LIMIT_MS: String(rateLimitMs),
-      },
+        BW_LIQUIPEDIA_RATE_LIMIT_MS: String(rateLimitMs)
+      }
     });
     const records = [];
     let stderrBuf = "";
@@ -274,7 +274,7 @@ async function main() {
       revisionTimestamp: rec.revisionTimestamp ?? null,
       variantsExtracted: rec.builds?.length || 0,
       outcome: rec.outcome,
-      error: rec.error || null,
+      error: rec.error || null
     });
     if (rec.outcome === "ok") {
       okCount++;
@@ -313,7 +313,7 @@ async function main() {
     pagesEmpty: emptyCount,
     pagesFailed: errCount,
     buildsEmitted: builds.length,
-    pages: coverage,
+    pages: coverage
   };
   writeFileSync(COVERAGE_OUT, JSON.stringify(coverageDoc, null, 2) + "\n", "utf8");
   console.log(

@@ -92,7 +92,7 @@ if (!skipScrape) {
     process.platform === "win32" ? "npm.cmd" : "npm",
     ["run", "scrape", "--silent"],
     {
-      stdio: "inherit",
+      stdio: "inherit"
     }
   );
   if (scrape.status !== 0) {
@@ -132,13 +132,7 @@ if (cargoCheck.status !== 0) {
   console.warn("cargo update failed; you'll need to refresh src-tauri/Cargo.lock manually.");
 }
 
-const releaseFiles = [
-  pkgPath,
-  changelogPath,
-  tauriConfPath,
-  cargoTomlPath,
-  "src-tauri/Cargo.lock",
-];
+const releaseFiles = [pkgPath, changelogPath, tauriConfPath, cargoTomlPath, "src-tauri/Cargo.lock"];
 if (!skipScrape) {
   releaseFiles.push("data/builds.json", "data/scrape-coverage.json");
 }

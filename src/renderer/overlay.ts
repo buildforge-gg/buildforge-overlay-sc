@@ -128,11 +128,7 @@ function buildHasChildren(id: string, builds: Build[]): boolean {
   return builds.some((b) => b.variantOf === id);
 }
 
-function displayGroupName(
-  parentId: string,
-  cluster: Build[],
-  byId: Map<string, Build>
-): string {
+function displayGroupName(parentId: string, cluster: Build[], byId: Map<string, Build>): string {
   const parent = byId.get(parentId);
   if (parent) return parent.name.replace(/\s*-\s*[^-]+$/, "").trim() || parent.name;
   // Parent missing from the filtered set (e.g. filtered out by search) -

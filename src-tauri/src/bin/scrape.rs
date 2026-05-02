@@ -74,9 +74,7 @@ fn collect_titles() -> Vec<String> {
 async fn main() -> io::Result<()> {
     let titles = collect_titles();
     if titles.is_empty() {
-        eprintln!(
-            "usage: scrape <title> [<title>...] OR pipe newline-separated titles on stdin"
-        );
+        eprintln!("usage: scrape <title> [<title>...] OR pipe newline-separated titles on stdin");
         std::process::exit(2);
     }
 

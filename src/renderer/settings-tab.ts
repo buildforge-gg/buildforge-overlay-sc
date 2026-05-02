@@ -29,10 +29,7 @@ export function bindSettingsTabEvents(): void {
         liquipediaUserAgent: dom.settingsUserAgent.value.trim(),
         rateLimitMs: Math.max(2000, Number(dom.settingsRateLimit.value) || 2300),
         autoCheckUpdatesOnLaunch: dom.settingsAutoCheck.checked,
-        scanIntervalHours: Math.max(
-          1,
-          Math.min(168, Number(dom.settingsScanInterval.value) || 24)
-        ),
+        scanIntervalHours: Math.max(1, Math.min(168, Number(dom.settingsScanInterval.value) || 24)),
         compactOverlay: dom.settingsCompactOverlay.checked,
         overlayOpacity: Number(dom.settingsOpacity.value) || 1,
         pageSize: Math.max(6, Math.min(60, Number(dom.settingsPageSize.value) || 25)),

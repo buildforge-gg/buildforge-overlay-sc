@@ -314,7 +314,8 @@ pub fn parse_build_body_variants(body: &str) -> Option<Vec<ParsedVariant>> {
     let mut pending_name_for_marker = false;
     let mut saw_inline_marker = false;
 
-    let push_current = |variants: &mut Vec<InlineVariantBuf>, cur: &mut Option<InlineVariantBuf>| {
+    let push_current = |variants: &mut Vec<InlineVariantBuf>,
+                        cur: &mut Option<InlineVariantBuf>| {
         if let Some(buf) = cur.take() {
             if !buf.steps.is_empty() || !buf.name.is_empty() {
                 variants.push(buf);

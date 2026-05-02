@@ -209,7 +209,9 @@ pub async fn window_set_mode(
     paths: State<'_, UserPaths>,
     mode: ViewMode,
 ) -> Result<Settings, String> {
-    let mut settings = storage::read_settings(paths.inner()).await.map_err(err_string)?;
+    let mut settings = storage::read_settings(paths.inner())
+        .await
+        .map_err(err_string)?;
     let sizes = winmod::ManagerSizes {
         manager: settings.manager_window_size,
         overlay: settings.overlay_window_size,
@@ -217,7 +219,9 @@ pub async fn window_set_mode(
     winmod::set_mode(&window, mode, sizes);
     settings.last_view = mode;
     let payload = serde_json::json!({ "lastView": mode });
-    storage::save_settings(paths.inner(), payload).await.map_err(err_string)
+    storage::save_settings(paths.inner(), payload)
+        .await
+        .map_err(err_string)
 }
 
 #[tauri::command]
