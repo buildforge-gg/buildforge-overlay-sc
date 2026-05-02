@@ -144,6 +144,7 @@ async function boot(): Promise<void> {
         const result = await api.checkForUpdates();
         store.pendingUpdates.all = result.all;
         store.pendingUpdates.outdated = result.outdated;
+        store.pendingUpdates.unknown = result.unknown ?? [];
         store.pendingUpdates.lastChecked = new Date().toISOString();
         renderUpdatesList();
         renderOverlay();

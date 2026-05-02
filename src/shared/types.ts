@@ -106,6 +106,10 @@ export interface UpdateInfo {
 export interface CheckUpdatesResult {
   checked: number;
   outdated: UpdateInfo[];
+  /** Builds with no stored revisionId (imported before tracking landed). The
+   * Manager surfaces these so the user can refresh once to enable diffing,
+   * but they NEVER light up the overlay's update-available badge. */
+  unknown: UpdateInfo[];
   all: UpdateInfo[];
 }
 

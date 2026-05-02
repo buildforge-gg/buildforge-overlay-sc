@@ -20,6 +20,7 @@ interface UIState {
 
 interface PendingUpdates {
   outdated: UpdateInfo[];
+  unknown: UpdateInfo[];
   all: UpdateInfo[];
   lastChecked: string | null;
 }
@@ -45,7 +46,7 @@ export const store: Store = {
   },
   state: { race: "Protoss", opponent: "Terran", buildId: null, page: 0, search: "" },
   selectedManagerBuildId: null,
-  pendingUpdates: { outdated: [], all: [], lastChecked: null }
+  pendingUpdates: { outdated: [], unknown: [], all: [], lastChecked: null }
 };
 
 function isRace(value: unknown): value is Race {

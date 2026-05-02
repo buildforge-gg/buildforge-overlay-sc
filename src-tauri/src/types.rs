@@ -314,7 +314,14 @@ pub struct UpdateInfo {
 #[serde(rename_all = "camelCase")]
 pub struct CheckUpdatesResult {
     pub checked: usize,
+    /// Builds whose stored `revisionId` is older than the latest revision on
+    /// Liquipedia. The overlay's update badge counts only this set.
     pub outdated: Vec<UpdateInfo>,
+    /// Builds with no stored `revisionId` at all (imported before revision
+    /// tracking, or hand-edited builds the user marked as Liquipedia source).
+    /// Surfaced in the Manager's Updates tab so the user can fix them with a
+    /// single refresh, but never lights up the badge.
+    pub unknown: Vec<UpdateInfo>,
     pub all: Vec<UpdateInfo>,
 }
 
