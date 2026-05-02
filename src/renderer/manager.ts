@@ -243,5 +243,7 @@ export function bindManagerListEvents(saveData: SaveDataFn): void {
   dom.importTabButton.addEventListener("click", () => setTab("import"));
   dom.updatesTabButton.addEventListener("click", () => setTab("updates"));
   dom.settingsTabButton.addEventListener("click", () => setTab("settings"));
-  dom.managerCloseButton.addEventListener("click", () => dom.managerDialog.close());
+  // The pre-2.0 manager close button lived on a <dialog>; the v2.0 layout
+  // dismisses the manager by switching to overlay mode via the header
+  // mode-toggle, so no close binding is needed here.
 }

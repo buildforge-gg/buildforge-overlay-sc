@@ -16,6 +16,8 @@ import { bindImportTabEvents } from "./import-tab.js";
 import { bindUpdatesTabEvents, renderUpdatesList } from "./updates-tab.js";
 import { bindSettingsTabEvents, loadSettingsIntoForm } from "./settings-tab.js";
 import { makeHotkeyHandler } from "./hotkeys.js";
+import { applyModeToDom, bindModeToggle, setMode } from "./mode.js";
+import { bindCatalogStatusEvents, refreshCatalogStatusBanner } from "./catalog-status.js";
 import { toast, toastError } from "./toast.js";
 import type { Build, Settings } from "../shared/types.js";
 
@@ -75,7 +77,7 @@ function openManager(): void {
   loadSettingsIntoForm();
   renderManagerList();
   renderUpdatesList();
-  dom.managerDialog.showModal();
+  void setMode("manager");
 }
 
 function bindGlobalKeys(): void {
@@ -131,12 +133,20 @@ async function boot(): Promise<void> {
   bindImportTabEvents(reloadBuilds);
   bindUpdatesTabEvents();
   bindSettingsTabEvents();
+  bindModeToggle();
+  bindCatalogStatusEvents();
   dom.manageButton.addEventListener("click", openManager);
   bindGlobalKeys();
   api.onHotkey(makeHotkeyHandler({ persistSettings, persistFavorite }));
   api.setOpacity(Number(store.settings.overlayOpacity) || 1);
   loadSettingsIntoForm();
+  // Apply the mode the Rust side booted us into. This is local state only;
+  // the actual window chrome was already configured by lib.rs::set_mode.
+  applyModeToDom(store.settings.lastView ?? "manager");
+  loadBuildIntoForm(currentBuild());
+  renderManagerList();
   renderOverlay();
+  refreshCatalogStatusBanner();
 
   if (store.settings.autoCheckUpdatesOnLaunch) {
     setTimeout(async () => {

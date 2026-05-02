@@ -9,6 +9,7 @@ import { dom } from "./dom.js";
 import { store } from "./state.js";
 import { renderManagerList, setTab } from "./manager.js";
 import { renderOverlay } from "./overlay.js";
+import { setMode } from "./mode.js";
 import { toast, toastError, toastOk } from "./toast.js";
 import { formatRelative } from "../shared/utils.js";
 import type { UpdateInfo } from "../shared/types.js";
@@ -199,7 +200,7 @@ export function bindUpdatesTabEvents(): void {
   });
 
   dom.updatesBadgeButton.addEventListener("click", () => {
-    dom.managerDialog.showModal();
+    void setMode("manager");
     setTab("updates");
   });
 }
