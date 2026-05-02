@@ -982,6 +982,60 @@ body[data-mode="overlay"] .mode-tab {
   border-radius: 8px;
 }
 
+/* Variant clusters in the manager build list. <details>+<summary> drives
+   the expand/collapse natively so we don't have to track open state in JS. */
+.variant-cluster {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.4);
+  overflow: hidden;
+}
+.variant-cluster-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+.variant-cluster-summary::-webkit-details-marker {
+  display: none;
+}
+.variant-cluster-summary::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 10px;
+  font-size: 10px;
+  color: var(--muted-2);
+  transition: transform 120ms;
+}
+.variant-cluster[open] > .variant-cluster-summary::before {
+  transform: rotate(90deg);
+}
+.variant-cluster-name {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 12.5px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.variant-cluster-count {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+}
+.variant-cluster-list {
+  display: grid;
+  gap: 3px;
+  padding: 4px 6px 6px 18px;
+  border-top: 1px solid var(--border);
+  background: rgba(var(--surface-rgb), 0.25);
+}
+
 .stack {
   display: grid;
   gap: 5px;
