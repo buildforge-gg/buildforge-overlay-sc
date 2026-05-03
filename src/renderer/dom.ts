@@ -178,7 +178,9 @@ export const dom: Dom = {
   settingsSnapBottomRight: byId<HTMLButtonElement>("settingsSnapBottomRight"),
   settingsSnapCenter: byId<HTMLButtonElement>("settingsSnapCenter"),
   settingsCheckAppUpdatesOnLaunch: byId<HTMLInputElement>("settingsCheckAppUpdatesOnLaunch"),
-  settingsAppUpdateCheckIntervalHours: byId<HTMLInputElement>("settingsAppUpdateCheckIntervalHours"),
+  settingsAppUpdateCheckIntervalHours: byId<HTMLInputElement>(
+    "settingsAppUpdateCheckIntervalHours"
+  ),
   checkAppUpdateButton: byId<HTMLButtonElement>("checkAppUpdateButton"),
   installAppUpdateButton: byId<HTMLButtonElement>("installAppUpdateButton"),
   appUpdateStatus: byId("appUpdateStatus"),

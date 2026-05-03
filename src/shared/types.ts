@@ -44,12 +44,7 @@ export interface BuildsData {
 }
 
 export type ViewMode = "manager" | "overlay";
-export type WindowSnapPreset =
-  | "top-left"
-  | "top-right"
-  | "bottom-left"
-  | "bottom-right"
-  | "center";
+export type WindowSnapPreset = "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
 
 export interface AppUpdateInfo {
   version: string;
